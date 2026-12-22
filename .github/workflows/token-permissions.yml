@@ -1,13 +1,23 @@
-name: Token Permissions 
+name: Token Permissions
 
-on: push
+on:
+  push:
+    branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   demo:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cat README.md
+
+      - name: Save the run number and push it to GitHub
+        run: |
+          echo "Workflow run $GITHUB_RUN_NUMBER, attempt $GITHUB_RUN_ATTEMPT" > demo.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add demo.txt
+          git commit -m "Update demo.txt"
+          git push
