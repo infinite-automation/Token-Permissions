@@ -1,4 +1,4 @@
-name: Token Permissions
+name: Write Permission Demo
 
 on: push
 
@@ -8,10 +8,15 @@ permissions:
 jobs:
   demo:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Add a comment to the commit
-        run: |
-          gh api repos/${{ github.repository }}/commits/${{ github.sha }}/comments \
-            -f body="Code received successfully!"
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/checkout@v4
+
+      - name: Update version file
+        run: echo "Version $GITHUB_RUN_NUMBER" > version.txt
+
+      - name: Commit and push changes
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Update version"
+          file_pattern: version.txt

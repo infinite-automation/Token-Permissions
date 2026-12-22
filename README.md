@@ -1,7 +1,5 @@
-# Token Permissions
+# Write Permission Demo
 
-On each push, GitHub Actions comments "Code received successfully!" on the latest commit in that push.
+Push a change, then open version.txt on GitHub after the workflow finishes. For example, run 7 writes `Version 7`.
 
-The GitHub CLI uses the built-in `GITHUB_TOKEN`. Posting a commit comment requires `contents: write`.
-
-Open the commit on GitHub and scroll down to see the comment.
+The runner can edit the file locally with `contents: read`. The final step needs `contents: write` to push the updated file back to GitHub.
