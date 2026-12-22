@@ -1,7 +1,7 @@
 # Token Permissions
 
-Each push to main starts the demo. The workflow saves its run number in demo.txt and pushes the file back to the repository.
+On each push, GitHub Actions comments "Code received successfully!" on the latest commit in that push.
 
-With `contents: read`, the runner can edit a local file. With `contents: write`, the built-in GITHUB_TOKEN can also push the commit to GitHub.
+The GitHub CLI uses the built-in `GITHUB_TOKEN`. Posting a commit comment requires `contents: write`.
 
-Open demo.txt on GitHub to see the result.
+Open the commit on GitHub and scroll down to see the comment.
