@@ -10,12 +10,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out the repository
+        uses: actions/checkout@v4
 
-      - name: Update version file
+      - name: Write the run number to version.txt
         run: echo "Version $GITHUB_RUN_NUMBER" > version.txt
 
-      - name: Commit and push changes
+      - name: Commit and push version.txt
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Update version"
